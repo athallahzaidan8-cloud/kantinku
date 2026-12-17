@@ -2,23 +2,23 @@
 
 @section('judul', 'Pesanan Masuk')
 
+@if ($tenant)
+  @section('kepala')
+    <x-kepala-halaman :judul="$tenant->nama_tenant" :sub="$tenant->lokasi" ikon="shop">
+      <form method="post" action="{{ route('penjual.status-tenant') }}" class="d-flex align-items-center gap-3">
+        @csrf
+        <span>Status: <b>{{ $tenant->buka() ? 'Buka' : 'Tutup' }}</b></span>
+        <button class="btn btn-light btn-sm">{{ $tenant->buka() ? 'Tutup tenant' : 'Buka tenant' }}</button>
+      </form>
+    </x-kepala-halaman>
+  @endsection
+@endif
+
 @section('konten')
 <div class="container mt-4">
   @if (!$tenant)
     <div class="panel text-center text-secondary">Akun ini belum terhubung dengan tenant. Hubungi admin.</div>
   @else
-    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
-      <div>
-        <h1 class="h4 mb-0">{{ $tenant->nama_tenant }}</h1>
-        <div class="text-secondary small">{{ $tenant->lokasi }}</div>
-      </div>
-      <form method="post" action="{{ route('penjual.status-tenant') }}" class="d-flex align-items-center gap-2">
-        @csrf
-        <span>Status: <b class="{{ $tenant->buka() ? 'text-success' : 'text-danger' }}">{{ $tenant->buka() ? 'Buka' : 'Tutup' }}</b></span>
-        <button class="btn btn-outline-secondary btn-sm">{{ $tenant->buka() ? 'Tutup tenant' : 'Buka tenant' }}</button>
-      </form>
-    </div>
-
     <div class="row g-3 mb-4">
       <div class="col-6 col-md-3"><div class="panel"><div class="small text-secondary">Menunggu konfirmasi</div><div class="angka-besar">{{ $menunggu }}</div></div></div>
       <div class="col-6 col-md-3"><div class="panel"><div class="small text-secondary">Pesanan aktif</div><div class="angka-besar">{{ $pesanan->count() }}</div></div></div>

@@ -58,8 +58,8 @@ Route::middleware('peran:penjual')->prefix('penjual')->name('penjual.')->group(f
     Route::post('/pesanan/{order}/status', [PenjualController::class, 'statusPesanan'])->name('pesanan.status');
     Route::post('/pesanan/{order}/pembayaran', [PenjualController::class, 'pembayaran'])->name('pesanan.pembayaran');
 
-    // CRUD menu memakai Resource Route (index, store, update, destroy)
-    Route::resource('menu', MenuController::class)->only(['index', 'store', 'update', 'destroy']);
+    // CRUD menu memakai Resource Route (index, create, store, edit, update, destroy)
+    Route::resource('menu', MenuController::class)->except('show');
     Route::patch('/menu/{menu}/ketersediaan', [MenuController::class, 'ketersediaan'])->name('menu.ketersediaan');
 
     Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan');

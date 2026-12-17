@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\MenuRequest;
 use App\Models\FotoUpload;
 use App\Models\Menu;
 use Illuminate\Http\Request;
@@ -9,20 +10,6 @@ use Illuminate\Support\Facades\Auth;
 
 class MenuController extends Controller
 {
-    // Pesan error validasi dalam Bahasa Indonesia
-    private $pesan_validasi = [
-        'nama_menu.required' => 'Nama menu wajib diisi.',
-        'nama_menu.max'      => 'Nama menu maksimal 100 karakter.',
-        'kategori.required'  => 'Kategori wajib dipilih.',
-        'kategori.in'        => 'Kategori tidak dikenal.',
-        'harga.required'     => 'Harga wajib diisi.',
-        'harga.integer'      => 'Harga harus berupa angka.',
-        'harga.min'          => 'Harga minimal Rp500.',
-        'foto.image'         => 'Foto harus berupa gambar.',
-        'foto.mimes'         => 'Foto harus berformat JPG, PNG, atau WEBP.',
-        'foto.max'           => 'Ukuran foto maksimal 2 MB.',
-    ];
-
     private function tenantSaya()
     {
         $tenant = Auth::user()->tenant;
@@ -38,16 +25,6 @@ class MenuController extends Controller
         if ((int) $menu->tenant_id !== (int) $this->tenantSaya()->id) {
             abort(404);
         }
-    }
-
-    private function validasi(Request $request)
-    {
-        return $request->validate([
-            'nama_menu' => 'required|string|max:100',
-            'kategori'  => 'required|in:' . implode(',', config('kantinku.kategori_menu')),
-            'harga'     => 'required|integer|min:500',
-            'foto'      => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
-        ], $this->pesan_validasi);
     }
 
     // Foto disimpan di database supaya tidak hilang saat server hosting dimulai ulang
@@ -80,17 +57,28 @@ class MenuController extends Controller
     {
         $tenant = $this->tenantSaya();
         $menus = $tenant->menus()->orderBy('kategori')->orderBy('nama_menu')->get();
+
+        return view('penjual.menu.index', compact('tenant', 'menus'));
+    }
+
+    /**
+     * Menampilkan halaman tambah menu.
+     */
+    public function create()
+    {
+        $tenant = $this->tenantSaya();
+        $menu = new Menu(['tersedia' => true]);
         $kategori = config('kantinku.kategori_menu');
 
-        return view('penjual.menu', compact('menus', 'kategori'));
+        return view('penjual.menu.create', compact('tenant', 'menu', 'kategori'));
     }
 
     /**
      * Menyimpan menu baru.
      */
-    public function store(Request $request)
+    public function store(MenuRequest $request)
     {
-        $data = $this->validasi($request);
+        $data = $request->validated();
         $data['foto'] = $this->simpanFoto($request);
         $data['tersedia'] = $request->boolean('tersedia');
 
@@ -101,12 +89,23 @@ class MenuController extends Controller
     }
 
     /**
-     * Mengubah data menu.
+     * Menampilkan halaman ubah menu.
      */
-    public function update(Request $request, Menu $menu)
+    public function edit(Menu $menu)
     {
         $this->menuSaya($menu);
-        $data = $this->validasi($request);
+        $kategori = config('kantinku.kategori_menu');
+
+        return view('penjual.menu.edit', compact('menu', 'kategori'));
+    }
+
+    /**
+     * Mengubah data menu.
+     */
+    public function update(MenuRequest $request, Menu $menu)
+    {
+        $this->menuSaya($menu);
+        $data = $request->validated();
         $data['tersedia'] = $request->boolean('tersedia');
 
         $foto = $this->simpanFoto($request);

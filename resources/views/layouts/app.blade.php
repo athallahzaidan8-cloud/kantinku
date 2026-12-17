@@ -10,6 +10,9 @@
         'admin'     => [['admin.index', 'Ringkasan', 'admin.index'], ['admin.tenant.index', 'Data Tenant', 'admin.tenant.*'], ['admin.pengguna.index', 'Data Pengguna', 'admin.pengguna.*']],
     ][$role];
 
+    // Penjual dan admin memakai header panel yang berbeda dari halaman pembeli
+    $panel = in_array($role, ['penjual', 'admin']);
+
     $halaman_awal = $u ? $u->halamanAwal() : route('beranda');
     $jumlah_keranjang = $role === 'mahasiswa' ? \App\Http\Controllers\KeranjangController::jumlahItem() : 0;
 @endphp
@@ -26,11 +29,14 @@
   @stack('css')
   <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
 </head>
-<body class="@yield('kelas_body')">
+<body class="@yield('kelas_body') {{ $panel ? 'halaman-panel' : '' }}">
 
 <nav class="navbar navbar-expand-lg fixed-top nav-kantin">
   <div class="container">
     <a class="navbar-brand logo" href="{{ $halaman_awal }}">KantinKu</a>
+    @if ($panel)
+      <span class="label-panel">Panel {{ ucfirst($role) }}</span>
+    @endif
     @if ($role === 'mahasiswa')
       <div class="d-flex gap-2 ms-auto me-2 me-lg-0 ms-lg-2 order-lg-last">
         <a class="btn btn-light" href="{{ route('keranjang.index') }}" aria-label="Keranjang">
@@ -79,6 +85,8 @@
 </nav>
 
 <main>
+  @yield('kepala')
+
   @if (session('pesan'))
     <div class="container mt-3 pesan-kilat">
       <div class="alert alert-{{ session('pesan')['tipe'] }} alert-dismissible fade show mb-0" role="alert">
@@ -88,8 +96,8 @@
     </div>
   @endif
 
-  {{-- Error validasi dari form di dalam modal (form login/daftar menampilkan error di bawah kolomnya) --}}
-  @if ($errors->any() && !request()->routeIs('login', 'register', 'checkout.*'))
+  {{-- Error validasi dari form di dalam modal (form di halaman sendiri menampilkan error di bawah kolomnya) --}}
+  @if ($errors->any() && !request()->routeIs('login', 'register', 'checkout.*', 'penjual.menu.create', 'penjual.menu.edit'))
     <div class="container mt-3 pesan-kilat">
       <div class="alert alert-danger alert-dismissible fade show mb-0" role="alert">
         @foreach ($errors->all() as $galat)
@@ -128,6 +136,7 @@
           <li>Tugas Besar Pemrograman Web</li>
           <li>Kelompok 8</li>
           <li>S1 Teknologi Informasi, Telkom University</li>
+          <li>Dibangun dengan Laravel {{ app()->version() }}</li>
         </ul>
       </div>
     </div>

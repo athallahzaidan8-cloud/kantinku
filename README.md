@@ -39,7 +39,9 @@ Semua kata sandi: `kantinku123`
 | Middleware | `app/Http/Middleware/CekPeran.php` | Membatasi halaman sesuai peran, dipakai sebagai `peran:penjual` |
 | Model | `app/Models` | `User`, `Tenant`, `Menu`, `Order`, `OrderItem`, `Notifikasi`, `FotoUpload` beserta relasinya |
 | Controller | `app/Http/Controllers` | Lihat tabel di bawah |
+| Form Request | `app/Http/Requests/MenuRequest.php` | Aturan validasi form menu, dipakai saat tambah dan ubah |
 | View | `resources/views` | Blade, layout utama di `layouts/app.blade.php` |
+| Blade Component | `resources/views/components/kepala-halaman.blade.php` | Header halaman penjual dan admin, dipanggil dengan `<x-kepala-halaman>` |
 | Migration | `database/migrations` | Tabel users, tenants, menus, orders, order_items, notifikasi, foto_upload |
 | Seeder | `database/seeders/DatabaseSeeder.php` | Data contoh di atas |
 | Aset | `public/assets` | CSS, JavaScript (jQuery), gambar, Bootstrap, DataTables |
@@ -53,7 +55,7 @@ Semua kata sandi: `kantinku123`
 | `PesananController` | Riwayat, detail, status pesanan, konfirmasi bayar QRIS |
 | `NotifikasiController` | Notifikasi pembeli (JSON) |
 | `PenjualController` | Pesanan masuk, ubah status pesanan, cek pembayaran QRIS, buka/tutup tenant |
-| `MenuController` | CRUD menu (resource) + upload foto |
+| `MenuController` | CRUD menu (resource, dengan halaman Tambah dan Ubah sendiri) + upload foto |
 | `LaporanController` | Laporan penjualan per hari dan menu terlaris |
 | `AdminController` | Ringkasan |
 | `KelolaTenantController` | CRUD tenant (resource) |

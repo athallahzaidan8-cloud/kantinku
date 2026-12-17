@@ -10,10 +10,12 @@
   <script src="{{ asset('assets/vendor/datatables/dataTables.bootstrap5.min.js') }}"></script>
 @endpush
 
+@section('kepala')
+  <x-kepala-halaman judul="Laporan Penjualan" sub="Pesanan selesai dan menu terlaris" ikon="graph-up" />
+@endsection
+
 @section('konten')
 <div class="container mt-4">
-  <h1 class="h4 mb-3">Laporan Penjualan</h1>
-
   <form class="panel row g-2 align-items-end mb-3 mx-0" method="get" action="{{ route('penjual.laporan') }}">
     <div class="col-sm-4">
       <label class="form-label" for="dari">Dari tanggal</label>

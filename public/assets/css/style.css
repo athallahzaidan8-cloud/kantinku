@@ -95,6 +95,34 @@ main h1.h4 { font-size: 2.4rem; }
   .nav-kantin .navbar-collapse { background: #fff; border-radius: 1.25rem; padding: .5rem 1rem 1rem; margin-bottom: .75rem; box-shadow: 0 16px 40px -20px rgba(44, 22, 8, .4); }
 }
 
+/* Header panel penjual dan admin: cokelat, berbeda dari navbar pembeli yang transparan */
+.halaman-panel .nav-kantin, .halaman-panel .nav-kantin.tergulir { background: var(--cokelat); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.halaman-panel main { padding-top: 72px; }
+.halaman-panel .navbar-toggler-icon { filter: invert(1); }
+.label-panel { background: var(--emas); color: var(--cokelat); border-radius: 50rem; padding: .25rem .75rem; font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
+@media (max-width: 991px) { .label-panel { margin-right: auto; } }
+@media (min-width: 992px) {
+  .halaman-panel .nav-kantin .nav-link { color: #cdbfb3; }
+  .halaman-panel .nav-kantin .nav-link:hover { color: #fff; }
+  .halaman-panel .nav-kantin .nav-link.active { color: var(--kuning) !important; }
+  .halaman-panel .nama-pengguna { color: #cdbfb3; }
+  .halaman-panel .nav-kantin .btn-outline-secondary { --bs-btn-color: #fff; --bs-btn-border-color: #8a6a52; --bs-btn-hover-bg: #fff; --bs-btn-hover-border-color: #fff; --bs-btn-hover-color: var(--cokelat); }
+}
+
+/* Judul halaman panel (komponen kepala-halaman): kelola cokelat, tambah merah, ubah kuning */
+.kepala-halaman { padding: 28px 0; }
+.kepala-halaman h1 { font-size: 2.6rem; color: inherit; margin: 0; }
+.kepala-halaman p { font-size: 14px; margin-top: .25rem; }
+.kepala-kelola { background: var(--cokelat-2); color: #fff; }
+.kepala-kelola p { color: #e0d3c8; }
+.kepala-tambah { background: var(--merah-tua); color: #fff; }
+.kepala-ubah { background: var(--kuning); color: var(--cokelat); }
+.kepala-ikon { flex: none; width: 60px; height: 60px; border-radius: 1rem; display: grid; place-items: center; font-size: 1.6rem; background: rgba(255, 255, 255, .14); }
+.kepala-foto { flex: none; width: 84px; height: 84px; object-fit: cover; border-radius: 1.1rem; border: 3px solid #fff; background: #efe6da; }
+.kepala-halaman .breadcrumb { --bs-breadcrumb-divider-color: currentColor; --bs-breadcrumb-item-active-color: currentColor; font-size: 13px; font-weight: 600; }
+.kepala-halaman .breadcrumb a { color: inherit; text-decoration: none; }
+.kepala-halaman .breadcrumb a:hover { text-decoration: underline; }
+
 /* Kartu tenant dan menu */
 .kartu { position: relative; background: #fff; border: 1px solid #f0e6da; border-radius: 1.5rem; overflow: hidden; height: 100%; display: flex; flex-direction: column; box-shadow: 0 1px 2px rgba(44, 22, 8, .05); transition: transform .3s, box-shadow .3s; }
 a.kartu { color: inherit; text-decoration: none; }

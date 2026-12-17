@@ -10,16 +10,17 @@
   <script src="{{ asset('assets/vendor/datatables/dataTables.bootstrap5.min.js') }}"></script>
 @endpush
 
-@section('konten')
-<div class="container mt-4">
-  <div class="d-flex justify-content-between align-items-center mb-3">
-    <h1 class="h4 mb-0">Data Tenant</h1>
+@section('kepala')
+  <x-kepala-halaman judul="Data Tenant" sub="Tenant kantin dan pemiliknya" ikon="shop">
     <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalTenant" data-isi-form="#formTenant" data-judul="Tambah Tenant"
       data-action="{{ route('admin.tenant.store') }}" data-method="POST" data-nilai='{"jam_buka":"07:00","jam_tutup":"17:00","status":"buka"}'>
       <i class="bi bi-plus-lg"></i> Tambah Tenant
     </button>
-  </div>
+  </x-kepala-halaman>
+@endsection
 
+@section('konten')
+<div class="container mt-4">
   <div class="tabel-panel">
     <table class="table align-middle tabel-data" data-kosong="Belum ada tenant.">
       <thead><tr><th>Tenant</th><th>Pemilik</th><th>Lokasi</th><th>Jam</th><th>Menu</th><th>Status</th><th class="text-end no-sort">Aksi</th></tr></thead>

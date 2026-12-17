@@ -2,10 +2,12 @@
 
 @section('judul', 'Ringkasan')
 
+@section('kepala')
+  <x-kepala-halaman judul="Ringkasan" sub="Jumlah pengguna, tenant, dan pesanan terbaru" ikon="speedometer2" />
+@endsection
+
 @section('konten')
 <div class="container mt-4">
-  <h1 class="h4 mb-3">Ringkasan</h1>
-
   <div class="row g-3 mb-4">
     <div class="col-6 col-md-3"><div class="panel"><div class="small text-secondary">Mahasiswa</div><div class="angka-besar">{{ $hitung['mahasiswa'] }}</div></div></div>
     <div class="col-6 col-md-3"><div class="panel"><div class="small text-secondary">Penjual</div><div class="angka-besar">{{ $hitung['penjual'] }}</div></div></div>

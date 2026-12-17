@@ -237,6 +237,26 @@ $(function () {
     setInterval(ambilNotif, 5000);
   }
 
+  // ---------- Pratinjau kartu di halaman Tambah Menu dan Ubah Menu ----------
+  const pratinjau = $('#pratinjauMenu');
+  if (pratinjau.length) {
+    const perbaruiPratinjau = function () {
+      pratinjau.find('[data-isi="nama"]').text($('#nama_menu').val() || 'Nama menu');
+      pratinjau.find('[data-isi="kategori"]').text($('#kategori').val());
+      pratinjau.find('[data-isi="harga"]').text('Rp' + Number($('#harga').val() || 0).toLocaleString('id-ID'));
+      pratinjau.toggleClass('habis', !$('#tersedia').prop('checked'));
+    };
+    $('#formMenu').on('input change', perbaruiPratinjau);
+    perbaruiPratinjau();
+
+    const gambar = pratinjau.find('img');
+    const fotoAwal = gambar.attr('src');
+    $('#foto').on('change', function () {
+      const file = this.files[0];
+      gambar.attr('src', file ? URL.createObjectURL(file) : fotoAwal);
+    });
+  }
+
   // ---------- Konfirmasi sebelum aksi penting ----------
   $(document).on('submit', 'form[data-konfirmasi]', function (ev) {
     if (!confirm($(this).data('konfirmasi'))) ev.preventDefault();

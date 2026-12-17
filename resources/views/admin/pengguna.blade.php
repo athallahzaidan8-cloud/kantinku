@@ -10,16 +10,17 @@
   <script src="{{ asset('assets/vendor/datatables/dataTables.bootstrap5.min.js') }}"></script>
 @endpush
 
-@section('konten')
-<div class="container mt-4">
-  <div class="d-flex justify-content-between align-items-center mb-3">
-    <h1 class="h4 mb-0">Data Pengguna</h1>
+@section('kepala')
+  <x-kepala-halaman judul="Data Pengguna" sub="Akun mahasiswa, penjual, dan admin" ikon="people">
     <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalPengguna" data-isi-form="#formPengguna" data-judul="Tambah Pengguna"
       data-action="{{ route('admin.pengguna.store') }}" data-method="POST" data-nilai='{"role":"penjual"}'>
       <i class="bi bi-plus-lg"></i> Tambah Pengguna
     </button>
-  </div>
+  </x-kepala-halaman>
+@endsection
 
+@section('konten')
+<div class="container mt-4">
   <div class="row g-2 mb-3">
     <div class="col-md-4">
       <select class="form-select" id="filterPeran" aria-label="Filter peran">
